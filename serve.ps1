@@ -1,5 +1,5 @@
 # Simple PowerShell HTTP Server for Datacake App
-$port = 8080
+$port = 8085
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$port/")
 try {
@@ -40,7 +40,6 @@ try {
                         ".svg"  { $contentType = "image/svg+xml" }
                         ".json" { $contentType = "application/json" }
                     }
-                }
                 
                 $response.ContentType = $contentType
                 $response.ContentLength64 = $bytes.Length
