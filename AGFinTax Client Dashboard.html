@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#FAF8F5; font-family:'Satoshi',sans-serif; -webkit-font-smoothing:antialiased; }
+  *, *::before, *::after { box-sizing:border-box; }
+  button, input, select, textarea { font-family:'Satoshi',sans-serif; }
+  a { color:#F36222; text-decoration:none; }
+  a:hover { color:#c94f1a; }
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-thumb { background:#e2ddd5; border-radius:99px; }
+  @keyframes growBar { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+  @keyframes growWidth { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  @keyframes popIn { from { opacity:0; transform:scale(.8) rotate(-90deg); } to { opacity:1; transform:scale(1) rotate(0deg); } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .agf-row { transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  .agf-row:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(30,30,90,.08); border-color:#ece7de; z-index:1; }
+  .agf-btn { transition:transform .15s ease, filter .15s ease; }
+  .agf-btn:hover { transform:translateY(-1px); filter:brightness(1.05); }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#FAF8F5;color:#1E1E5A;display:flex;">
+
+  <!-- Sidebar -->
+  <div style="width:250px;flex-shrink:0;background:#1E1E5A;color:#fff;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:22px 20px 20px;overflow-y:auto;">
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:32px;">
+      <img src="assets/ag-fintax-logo.png" alt="AGFinTax logo" style="height:24px;width:auto;object-fit:contain;filter:brightness(0) invert(1);">
+      <div style="font-weight:800;font-size:15px;letter-spacing:-.01em;">AGFinTax</div>
+      <span style="font-size:10px;font-weight:800;letter-spacing:.04em;color:#F36222;background:rgba(243,98,34,.15);padding:2px 7px;border-radius:999px;">CPA</span>
+    </div>
+
+    <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);margin:0 0 10px 4px;">Workspace</div>
+    <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:22px;">
+      <sc-for list="{{ workspaceNav }}" as="w" hint-placeholder-count="3">
+        <a href="{{ w.href }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;background:{{ w.bg }};cursor:pointer;text-decoration:none;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:18px;height:18px;color:{{ w.iconColor }};" dangerouslySetInnerHTML="{{ w.icon }}"></div>
+            <span style="font-size:13.5px;font-weight:700;color:{{ w.textColor }};">{{ w.label }}</span>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:{{ w.countColor }};background:{{ w.countBg }};padding:2px 8px;border-radius:999px;">{{ w.count }}</span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);margin:0 0 10px 4px;">Plan status</div>
+    <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:20px;">
+      <sc-for list="{{ statusNav }}" as="p" hint-placeholder-count="3">
+        <div onClick="{{ p.onClick }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;background:{{ p.bg }};">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div style="width:7px;height:7px;border-radius:999px;background:{{ p.dot }};flex-shrink:0;"></div>
+            <span style="font-size:13.5px;font-weight:600;color:{{ p.textColor }};">{{ p.label }}</span>
+          </div>
+          <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,.5);">{{ p.count }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="flex:1;"></div>
+
+    <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#F36222"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"></path></svg>
+        <span style="font-size:12.5px;font-weight:800;">Plan queue</span>
+      </div>
+      <div style="font-size:11.5px;color:rgba(255,255,255,.55);font-weight:600;">{{ planQueueSummary }}</div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div style="flex:1;min-width:0;">
+
+    <!-- Top bar -->
+    <div style="position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #ece7de;">
+      <div style="padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <img src="assets/ag-fintax-logo.png" alt="AGFinTax logo" style="height:26px;width:auto;object-fit:contain;">
+          <div style="font-weight:800;font-size:15px;letter-spacing:-.01em;color:#1E1E5A;">AGFinTax</div>
+          <span style="color:#d6d0c4;">·</span>
+          <span style="font-size:10px;font-weight:800;letter-spacing:.04em;color:#F36222;background:rgba(243,98,34,.12);padding:2px 7px;border-radius:999px;">CPA</span>
+        </div>
+        <div style="flex:1;max-width:460px;display:flex;align-items:center;gap:8px;background:#f9f8f5;border:1px solid #ece7de;border-radius:12px;padding:9px 14px;color:#8b8ba3;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b8ba3" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4"></path></svg>
+          <input value="{{ search }}" onChange="{{ onSearch }}" placeholder="Search... clients, plans, strategies" style="font-size:13px;flex:1;border:none;outline:none;background:transparent;color:#1E1E5A;font-family:'Satoshi',sans-serif;"></input>
+          <span style="font-size:11px;font-weight:700;background:#f5f2ec;padding:2px 7px;border-radius:6px;color:#b0b0c4;">⌘K</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;">
+          <div style="position:relative;">
+            <button onClick="{{ toggleNotif }}" style="position:relative;border:none;background:none;padding:4px;cursor:pointer;display:flex;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E1E5A" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              <div style="position:absolute;top:2px;right:2px;width:7px;height:7px;border-radius:999px;background:#F36222;border:1.5px solid #FAF8F5;"></div>
+            </button>
+            <sc-if value="{{ notifOpen }}">
+              <div style="position:absolute;top:34px;right:0;width:280px;background:#fff;border:1px solid #ece7de;border-radius:16px;box-shadow:0 20px 40px rgba(30,30,90,.12);z-index:60;overflow:hidden;">
+                <div style="padding:13px 16px;border-bottom:1px solid #f5f2ec;font-size:13.5px;font-weight:800;">Notifications</div>
+                <div style="padding:12px 16px;font-size:13px;color:#5b5b78;">veeru's plan is flagged Urgent — needs review.</div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position:relative;display:flex;align-items:center;gap:10px;cursor:pointer;" onClick="{{ toggleProfile }}">
+            <div style="text-align:right;">
+              <div style="font-size:13px;font-weight:700;">Karthick Tamilselvam</div>
+              <div style="font-size:11.5px;color:#8b8ba3;">theet86@gmail.com</div>
+            </div>
+            <div style="width:34px;height:34px;border-radius:999px;background:linear-gradient(135deg,#1E1E5A,#0d9488);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0;">KT</div>
+            <sc-if value="{{ profileOpen }}">
+              <div style="position:absolute;top:44px;right:0;width:190px;background:#fff;border:1px solid #ece7de;border-radius:16px;box-shadow:0 20px 40px rgba(30,30,90,.12);z-index:60;overflow:hidden;">
+                <div style="padding:11px 16px;font-size:13px;font-weight:600;">Account settings</div>
+                <div style="padding:11px 16px;font-size:13px;font-weight:600;color:#ef4444;">Log out</div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:28px 32px 64px;">
+
+      <!-- Header -->
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;">
+        <div>
+          <h1 style="font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;">Clients</h1>
+          <p style="font-size:14px;color:#8b8ba3;margin:0;">Every client assigned to you, with plan and consultation status.</p>
+        </div>
+        <button onClick="{{ onExport }}" style="display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;background:#fff;border:1px solid #ece7de;font-size:13.5px;font-weight:700;color:#1E1E5A;cursor:pointer;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E1E5A" stroke-width="2"><path d="M12 16V4M6 10l6-6 6 6"></path><path d="M4 20h16"></path></svg>
+          Export
+        </button>
+      </div>
+
+      <!-- Stat + chart row -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px;">
+
+        <div style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:20px 22px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8b8ba3;margin-bottom:10px;">Needs review</div>
+          <div style="font-size:32px;font-weight:800;letter-spacing:-.02em;color:#F36222;margin-bottom:8px;">{{ needsReviewCount }}</div>
+          <div style="font-size:12px;color:#8b8ba3;font-weight:600;">1 urgent · 0 unsaved drafts</div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:20px 22px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8b8ba3;margin-bottom:10px;">Confirmed savings</div>
+          <div style="font-size:32px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;">{{ confirmedSavingsDisplay }}</div>
+          <div style="display:flex;align-items:flex-end;gap:4px;height:26px;margin-bottom:6px;">
+            <sc-for list="{{ savingsBars }}" as="b" hint-placeholder-count="5">
+              <div style="flex:1;height:{{ b.h }}%;background:{{ b.color }};border-radius:3px 3px 0 0;min-height:3px;transform-origin:bottom;animation:growBar 3s cubic-bezier(.22,1,.36,1) backwards;animation-delay:{{ $index }}00ms;"></div>
+            </sc-for>
+          </div>
+          <div style="font-size:12px;color:#8b8ba3;font-weight:600;">$2,000 awaiting · 5 total clients</div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:20px 22px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8b8ba3;margin-bottom:12px;">Plan status</div>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:64px;height:64px;border-radius:999px;background:{{ donutGradient }};flex-shrink:0;display:flex;align-items:center;justify-content:center;animation:popIn 3s cubic-bezier(.22,1,.36,1) backwards;">
+              <div style="width:38px;height:38px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;">5</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <sc-for list="{{ planLegend }}" as="l" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#5b5b78;">
+                  <div style="width:7px;height:7px;border-radius:999px;background:{{ l.color }};"></div>{{ l.label }} {{ l.count }}
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:20px 22px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8b8ba3;margin-bottom:12px;">Consultations</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ consultBars }}" as="c" hint-placeholder-count="2">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#5b5b78;margin-bottom:3px;"><span>{{ c.label }}</span><span>{{ c.count }}</span></div>
+                <div style="height:6px;border-radius:999px;background:#f5f2ec;overflow:hidden;">
+                  <div style="height:100%;border-radius:999px;background:{{ c.color }};width:{{ c.pct }}%;transform-origin:left;animation:growWidth 3s cubic-bezier(.22,1,.36,1) backwards;animation-delay:{{ $index }}50ms;"></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Filter row -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #ece7de;border-radius:12px;padding:4px;">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+            <button onClick="{{ t.onClick }}" style="padding:8px 14px;border-radius:9px;border:none;background:{{ t.bg }};color:{{ t.color }};font-size:13px;font-weight:700;cursor:pointer;">{{ t.label }} <span style="color:{{ t.countColor }};">{{ t.count }}</span></button>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div onClick="{{ toggleAssigned }}" style="display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:{{ assignedBg }};border:1px solid {{ assignedBorder }};font-size:12.5px;font-weight:700;color:{{ assignedColor }};cursor:pointer;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{ assignedColor }}" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
+            Assigned to me
+          </div>
+          <div onClick="{{ toggleTaxYear }}" style="display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:{{ taxYearBg }};border:1px solid {{ taxYearBorder }};font-size:12.5px;font-weight:700;color:{{ taxYearColor }};cursor:pointer;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{ taxYearColor }}" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+            Tax year 2025
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+        <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(50px,0.8fr) minmax(60px,1.1fr) minmax(90px,1.2fr) minmax(90px,1.3fr) minmax(0,0.9fr) minmax(140px,1fr);gap:8px;padding:0 22px;">
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">CLIENT</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">FILING</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">AGI</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">PLAN STATUS</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">CONSULTATION</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">LAST ACTIVITY</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;text-align:right;white-space:nowrap;">ACTIONS</span>
+        </div>
+        <sc-for list="{{ filteredClients }}" as="cl" hint-placeholder-count="5">
+          <div class="agf-row" style="display:grid;grid-template-columns:minmax(0,2fr) minmax(50px,0.8fr) minmax(60px,1.1fr) minmax(90px,1.2fr) minmax(90px,1.3fr) minmax(0,0.9fr) minmax(140px,1fr);gap:8px;align-items:center;padding:16px 22px;background:#fff;border:1px solid #ece7de;border-left:3px solid {{ cl.accent }};border-radius:14px;height:auto;min-height:0;animation:fadeUp .4s ease backwards;animation-delay:{{ $index }}40ms;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:34px;height:34px;border-radius:999px;background:{{ cl.avatarBg }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;flex-shrink:0;box-shadow:0 0 0 3px {{ cl.ringColor }};">{{ cl.initials }}</div>
+              <div style="min-width:0;overflow:hidden;">
+                <a href="AGFinTax Client Detail.html?client={{ cl.email }}" style="font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;color:#1E1E5A;">{{ cl.name }}</a>
+                <div style="font-size:11.5px;color:#8b8ba3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ cl.email }} · {{ cl.plan }}</div>
+              </div>
+            </div>
+            <div>
+              <div style="display:inline-block;padding:3px 9px;border:1px solid #ece7de;border-radius:8px;font-size:11px;font-weight:800;">MFJ</div>
+              <div style="font-size:11px;color:#8b8ba3;margin-top:3px;">{{ cl.taxYear }}</div>
+            </div>
+            <div>
+              <div style="font-size:14px;font-weight:800;">{{ cl.agiDisplay }}</div>
+              <div style="font-size:11.5px;color:{{ cl.savingsColor }};font-weight:700;">{{ cl.savingsDisplay }}</div>
+            </div>
+            <div style="min-width:0;">
+              <span style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:{{ cl.planBg }};color:{{ cl.planColor }};white-space:nowrap;">{{ cl.planStatus }}</span>
+              <sc-if value="{{ cl.urgent }}"><div style="margin-top:5px;"><span style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#fef2f2;color:#ef4444;">Urgent</span></div></sc-if>
+            </div>
+            <div style="min-width:0;">
+              <span style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:{{ cl.consultBg }};color:{{ cl.consultColor }};white-space:nowrap;">{{ cl.consultStatus }}</span>
+              <div style="font-size:11px;color:#8b8ba3;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ cl.consultDetail }}</div>
+            </div>
+            <div style="font-size:12.5px;color:#8b8ba3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ cl.lastActivity }}</div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;position:relative;">
+            <a href="AGFinTax Client Detail.html?client={{ cl.email }}" class="agf-btn" style="display:flex;align-items:center;gap:4px;padding:7px 10px;border-radius:9px;background:#1E1E5A;color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;">Open →</a>
+              <button onClick="{{ cl.onMenu }}" style="width:28px;height:28px;flex-shrink:0;border-radius:9px;border:1px solid #ece7de;background:#fff;color:#8b8ba3;cursor:pointer;">···</button>
+              <sc-if value="{{ cl.menuOpen }}">
+                <div style="position:absolute;top:32px;right:0;width:150px;background:#fff;border:1px solid #ece7de;border-radius:12px;box-shadow:0 20px 40px rgba(30,30,90,.14);z-index:50;overflow:hidden;">
+                  <div style="padding:10px 14px;font-size:12.5px;font-weight:600;cursor:pointer;">Send reminder</div>
+                  <div style="padding:10px 14px;font-size:12.5px;font-weight:600;color:#ef4444;cursor:pointer;">Archive client</div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ activeClient }}">
+        <div onClick="{{ closeDetail }}" style="position:fixed;inset:0;background:rgba(30,30,90,.35);z-index:80;display:flex;align-items:center;justify-content:center;">
+          <div onClick="{{ stopProp }}" style="width:420px;max-width:90vw;background:#fff;border-radius:20px;padding:28px;box-shadow:0 30px 60px rgba(30,30,90,.25);">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+              <div style="width:44px;height:44px;border-radius:999px;background:{{ activeClient.avatarBg }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;">{{ activeClient.initials }}</div>
+              <div>
+                <div style="font-size:16px;font-weight:800;">{{ activeClient.name }}</div>
+                <div style="font-size:12.5px;color:#8b8ba3;">{{ activeClient.email }}</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:#5b5b78;margin-bottom:22px;">
+              <div style="display:flex;justify-content:space-between;"><span>AGI</span><span style="font-weight:700;color:#1E1E5A;">{{ activeClient.agiDisplay }}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Plan status</span><span style="font-weight:700;color:#1E1E5A;">{{ activeClient.planStatus }}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Consultation</span><span style="font-weight:700;color:#1E1E5A;">{{ activeClient.consultStatus }}</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Last activity</span><span style="font-weight:700;color:#1E1E5A;">{{ activeClient.lastActivity }}</span></div>
+            </div>
+            <button onClick="{{ closeDetail }}" style="width:100%;padding:12px;border-radius:12px;background:#1E1E5A;color:#fff;border:none;font-size:13.5px;font-weight:700;cursor:pointer;">Close</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- AGI distribution chart -->
+      <div style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:24px 26px;">
+        <div style="font-size:13px;font-weight:800;margin-bottom:2px;">AGI by client</div>
+        <div style="font-size:12px;color:#8b8ba3;margin-bottom:18px;">Adjusted gross income across your current caseload.</div>
+        <div style="display:flex;align-items:flex-end;gap:18px;height:140px;">
+          <sc-for list="{{ agiBars }}" as="a" hint-placeholder-count="5">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;">
+              <div style="font-size:11.5px;font-weight:800;color:#1E1E5A;">{{ a.display }}</div>
+              <div style="width:100%;max-width:44px;height:{{ a.h }}%;background:linear-gradient(180deg,#4338ca,#1E1E5A);border-radius:8px 8px 3px 3px;min-height:4px;transform-origin:bottom;animation:growBar 3s cubic-bezier(.22,1,.36,1) backwards;animation-delay:{{ $index }}70ms;"></div>
+              <div style="font-size:11px;font-weight:700;color:#8b8ba3;">{{ a.initials }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const CLIENTS = [
+  { name:'Sai Raghavendra', email:'raghudo888@gmail.com', plan:'Default_plan', taxYear:'TY2025', agi:242757, savings:7303, planStatus:'Approved', urgent:false, consultStatus:'Completed', consultDetail:'Not booked', lastActivity:'9h ago', initials:'SM' },
+  { name:'Sai Raghavendra', email:'raghupu806@gmail.com', plan:'Default_plan', taxYear:'TY2025', agi:242757, savings:7303, planStatus:'Approved', urgent:false, consultStatus:'Completed', consultDetail:'Not booked', lastActivity:'12h ago', initials:'SM' },
+  { name:'Sai', email:'rsai242892@gmail.com', plan:'Default_plan', taxYear:'TY2025', agi:242757, savings:7303, planStatus:'Approved', urgent:false, consultStatus:'Scheduled', consultDetail:'Wed, Jul 22 · 9:40 PM', lastActivity:'13h ago', initials:'SR' },
+  { name:'veeru', email:'kveeru@gmail.com', plan:'Default_plan', taxYear:'TY2025', agi:55000, savings:2000, planStatus:'Needs review', urgent:true, consultStatus:'Scheduled', consultDetail:'Not booked', lastActivity:'4 days ago', initials:'VK' },
+  { name:'Sai Raghavendra', email:'scholarlyhub2@gmail.com', plan:'Default_plan', taxYear:'TY2025', agi:254113, savings:0, planStatus:'Approved', urgent:false, consultStatus:'Completed', consultDetail:'Not booked', lastActivity:'5 days ago', initials:'SM' },
+];
+
+const ICONS = {
+  clients: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+  consult: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>',
+  library: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M14 3v5h5"></path></svg>',
+};
+
+class Component extends DCLogic {
+  state = { notifOpen: false, profileOpen: false, activeTab: 'all', search: '', assignedOnly: true, taxYearOnly: true, activeClientId: null, menuOpenId: null };
+
+  toggleNotif() { this.setState(s => ({ notifOpen: !s.notifOpen, profileOpen: false })); }
+  toggleProfile() { this.setState(s => ({ profileOpen: !s.profileOpen, notifOpen: false })); }
+  setTab(tab) { this.setState({ activeTab: tab }); }
+  onSearch(e) { this.setState({ search: e.target.value }); }
+  toggleAssigned() { this.setState(s => ({ assignedOnly: !s.assignedOnly })); }
+  toggleTaxYear() { this.setState(s => ({ taxYearOnly: !s.taxYearOnly })); }
+  openClient(id) { this.setState({ activeClientId: id, menuOpenId: null }); }
+  closeDetail() { this.setState({ activeClientId: null }); }
+  toggleMenu(id) { this.setState(s => ({ menuOpenId: s.menuOpenId === id ? null : id })); }
+  exportCsv(rows) {
+    const header = 'Name,Email,Tax Year,AGI,Savings,Plan Status,Consultation,Last Activity\n';
+    const body = rows.map(c => [c.name, c.email, c.taxYear, c.agi, c.savings, c.planStatus, c.consultStatus, c.lastActivity].join(',')).join('\n');
+    const blob = new Blob([header + body], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'agfintax-clients.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  renderVals() {
+    const s = this.state;
+    const approved = CLIENTS.filter(c => c.planStatus === 'Approved').length;
+    const needsReview = CLIENTS.filter(c => c.planStatus === 'Needs review').length;
+    const draft = 0;
+    const total = CLIENTS.length;
+    const confirmedSavings = CLIENTS.reduce((a, c) => a + c.savings, 0);
+
+    const planColors = { Approved: { bg: '#ecfdf5', color: '#059669', accent: '#059669', ring: 'rgba(5,150,105,.15)' }, 'Needs review': { bg: '#fff0e6', color: '#F36222', accent: '#F36222', ring: 'rgba(243,98,34,.15)' }, Draft: { bg: '#f5f2ec', color: '#8b8ba3', accent: '#d6d0c4', ring: 'rgba(139,139,163,.12)' } };
+    const consultColors = { Completed: { bg: '#ecfdf5', color: '#059669' }, Scheduled: { bg: '#fffbeb', color: '#d97706' } };
+    const avatarBgs = ['#1E1E5A', '#F36222', '#0f766e', '#7c3aed', '#0891b2'];
+
+    const clientsDisplay = CLIENTS.map((c, i) => ({
+      ...c,
+      agiDisplay: '$' + c.agi.toLocaleString(),
+      savingsDisplay: c.savings > 0 ? '$' + c.savings.toLocaleString() + ' confirmed savings' : '$0 confirmed savings',
+      savingsColor: c.savings > 0 ? '#059669' : '#b0b0c4',
+      planBg: planColors[c.planStatus].bg, planColor: planColors[c.planStatus].color,
+      accent: planColors[c.planStatus].accent, ringColor: planColors[c.planStatus].ring,
+      consultBg: consultColors[c.consultStatus].bg, consultColor: consultColors[c.consultStatus].color,
+      avatarBg: avatarBgs[i % avatarBgs.length],
+    }));
+
+    const tabDefs = [
+      { key: 'needsReview', label: 'Needs review', count: needsReview },
+      { key: 'approved', label: 'Approved', count: approved },
+      { key: 'draft', label: 'Draft', count: draft },
+      { key: 'all', label: 'All', count: total },
+    ];
+    const tabs = tabDefs.map(t => ({
+      label: t.label, count: t.count,
+      bg: s.activeTab === t.key ? '#1E1E5A' : 'transparent',
+      color: s.activeTab === t.key ? '#fff' : '#5b5b78',
+      countColor: s.activeTab === t.key ? 'rgba(255,255,255,.6)' : '#b0b0c4',
+      onClick: () => this.setTab(t.key),
+    }));
+    const filteredClients = (s.activeTab === 'all' ? clientsDisplay
+      : s.activeTab === 'needsReview' ? clientsDisplay.filter(c => c.planStatus === 'Needs review')
+      : s.activeTab === 'approved' ? clientsDisplay.filter(c => c.planStatus === 'Approved')
+      : [])
+      .filter(c => !s.search || (c.name + c.email).toLowerCase().includes(s.search.toLowerCase()))
+      .map(c => ({ ...c, onOpen: () => this.openClient(c.name + c.email), onMenu: () => this.toggleMenu(c.name + c.email), menuOpen: s.menuOpenId === (c.name + c.email) }));
+
+    const maxSavings = Math.max(...CLIENTS.map(c => c.savings), 1);
+    const savingsBars = CLIENTS.map(c => ({ h: Math.max(6, Math.round((c.savings / maxSavings) * 100)), color: c.savings > 0 ? '#F36222' : '#f0c4a8' }));
+
+    const donutStops = [
+      { color: '#F36222', pct: approved / total * 100 },
+      { color: '#1E1E5A', pct: needsReview / total * 100 },
+      { color: '#e2ddd5', pct: draft / total * 100 },
+    ];
+    let acc = 0;
+    const segs = donutStops.map(d => { const seg = `${d.color} ${acc}% ${acc + d.pct}%`; acc += d.pct; return seg; });
+    const donutGradient = `conic-gradient(${segs.join(',')})`;
+    const planLegend = [
+      { label: 'Approved', count: approved, color: '#F36222' },
+      { label: 'Needs review', count: needsReview, color: '#1E1E5A' },
+      { label: 'Draft', count: draft, color: '#e2ddd5' },
+    ];
+
+    const completed = CLIENTS.filter(c => c.consultStatus === 'Completed').length;
+    const scheduled = CLIENTS.filter(c => c.consultStatus === 'Scheduled').length;
+    const consultBars = [
+      { label: 'Completed', count: completed, pct: Math.round(completed / total * 100), color: '#059669' },
+      { label: 'Scheduled', count: scheduled, pct: Math.round(scheduled / total * 100), color: '#d97706' },
+    ];
+
+    const maxAgi = Math.max(...CLIENTS.map(c => c.agi), 1);
+    const agiBars = CLIENTS.map(c => ({ h: Math.max(6, Math.round(c.agi / maxAgi * 100)), display: '$' + Math.round(c.agi / 1000) + 'k', initials: c.initials }));
+
+    const activeClient = clientsDisplay.find(c => (c.name + c.email) === s.activeClientId) || null;
+
+    return {
+      search: s.search, onSearch: (e) => this.onSearch(e),
+      onExport: () => this.exportCsv(filteredClients),
+      assignedOnly: s.assignedOnly,
+      assignedBg: s.assignedOnly ? '#fff0e6' : '#fff', assignedBorder: s.assignedOnly ? '#f0c4a8' : '#ece7de', assignedColor: s.assignedOnly ? '#F36222' : '#5b5b78',
+      toggleAssigned: () => this.toggleAssigned(),
+      taxYearBg: s.taxYearOnly ? '#fff0e6' : '#fff', taxYearBorder: s.taxYearOnly ? '#f0c4a8' : '#ece7de', taxYearColor: s.taxYearOnly ? '#F36222' : '#5b5b78',
+      toggleTaxYear: () => this.toggleTaxYear(),
+      activeClient, closeDetail: () => this.closeDetail(), stopProp: (e) => e.stopPropagation(),
+      workspaceNav: [
+        { label: 'Clients', count: total, icon: { __html: ICONS.clients }, bg: 'rgba(255,255,255,.10)', iconColor: '#fff', textColor: '#fff', countColor: 'rgba(255,255,255,.75)', countBg: 'rgba(255,255,255,.15)', href: 'AGFinTax Client Dashboard.html' },
+        { label: 'Consultations', count: 1, icon: { __html: ICONS.consult }, bg: 'transparent', iconColor: 'rgba(255,255,255,.55)', textColor: 'rgba(255,255,255,.85)', countColor: 'rgba(255,255,255,.5)', countBg: 'rgba(255,255,255,.08)', href: 'AGFinTax Consultations.html' },
+        { label: 'Strategy library', count: 86, icon: { __html: ICONS.library }, bg: 'transparent', iconColor: 'rgba(255,255,255,.55)', textColor: 'rgba(255,255,255,.85)', countColor: 'rgba(255,255,255,.5)', countBg: 'rgba(255,255,255,.08)', href: 'AGFinTax Strategy Library.html' },
+      ],
+      statusNav: [
+        { label: 'Needs review', count: needsReview, dot: '#F36222', bg: s.activeTab === 'needsReview' ? 'rgba(255,255,255,.08)' : 'transparent', textColor: s.activeTab === 'needsReview' ? '#fff' : 'rgba(255,255,255,.85)', onClick: () => this.setTab('needsReview') },
+        { label: 'Approved', count: approved, dot: '#22c55e', bg: s.activeTab === 'approved' ? 'rgba(255,255,255,.08)' : 'transparent', textColor: s.activeTab === 'approved' ? '#fff' : 'rgba(255,255,255,.85)', onClick: () => this.setTab('approved') },
+        { label: 'Draft', count: draft, dot: 'rgba(255,255,255,.3)', bg: s.activeTab === 'draft' ? 'rgba(255,255,255,.08)' : 'transparent', textColor: s.activeTab === 'draft' ? '#fff' : 'rgba(255,255,255,.85)', onClick: () => this.setTab('draft') },
+      ],
+      planQueueSummary: `${needsReview} review · ${approved} approved · ${draft} draft`,
+      notifOpen: s.notifOpen, toggleNotif: () => this.toggleNotif(),
+      profileOpen: s.profileOpen, toggleProfile: () => this.toggleProfile(),
+      needsReviewCount: needsReview,
+      confirmedSavingsDisplay: '$' + confirmedSavings.toLocaleString(),
+      savingsBars,
+      donutGradient, planLegend,
+      consultBars,
+      tabs,
+      filteredClients,
+      agiBars,
+    };
+  }
+}
+</script>
+</body>
+</html>

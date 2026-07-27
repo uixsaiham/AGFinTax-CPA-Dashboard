@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#FAF8F5; font-family:'Satoshi',sans-serif; -webkit-font-smoothing:antialiased; }
+  *, *::before, *::after { box-sizing:border-box; }
+  button, input, select, textarea { font-family:'Satoshi',sans-serif; }
+  a { color:#F36222; text-decoration:none; }
+  a:hover { color:#c94f1a; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes heroIn { from { opacity:0; transform:translateY(-8px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+  @keyframes pulseDot { 0%,100% { box-shadow:0 0 0 0 rgba(243,98,34,.35); } 50% { box-shadow:0 0 0 6px rgba(243,98,34,0); } }
+  @keyframes drawLine { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+  @keyframes growConfidence { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  @keyframes popCheck { from { opacity:0; transform:scale(.7); } to { opacity:1; transform:scale(1); } }
+  .agf-card { transition:transform .2s ease, box-shadow .2s ease; }
+  .agf-card:hover { transform:translateY(-2px); box-shadow:0 12px 28px rgba(30,30,90,.08); }
+  .agf-strategy { transition:transform .18s ease, box-shadow .18s ease; }
+  .agf-strategy:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(30,30,90,.07); }
+  .agf-btn { transition:transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+  .agf-btn:hover { transform:translateY(-1px); filter:brightness(1.04); }
+  .agf-btn:active { transform:translateY(0); }
+  textarea:focus, input:focus { outline:none; box-shadow:0 0 0 3px rgba(243,98,34,.15); border-color:#F36222 !important; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#FAF8F5;color:#1E1E5A;display:flex;">
+
+  <div style="width:250px;flex-shrink:0;background:#1E1E5A;color:#fff;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:22px 20px 20px;overflow-y:auto;">
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:32px;">
+      <img src="assets/ag-fintax-logo.png" alt="AGFinTax logo" style="height:24px;width:auto;object-fit:contain;filter:brightness(0) invert(1);">
+      <div style="font-weight:800;font-size:15px;letter-spacing:-.01em;">AGFinTax</div>
+      <span style="font-size:10px;font-weight:800;letter-spacing:.04em;color:#F36222;background:rgba(243,98,34,.15);padding:2px 7px;border-radius:999px;">CPA</span>
+    </div>
+    <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);margin:0 0 10px 4px;">Workspace</div>
+    <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:22px;">
+      <a href="AGFinTax Client Dashboard.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;background:rgba(255,255,255,.10);text-decoration:none;">
+        <div style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" fill="none" stroke="#fff" stroke-width="1.8" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span style="font-size:13.5px;font-weight:700;color:#fff;">Clients</span></div>
+        <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.75);background:rgba(255,255,255,.15);padding:2px 8px;border-radius:999px;">5</span>
+      </a>
+      <a href="AGFinTax Consultations.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;">
+        <div style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span style="font-size:13.5px;font-weight:700;color:rgba(255,255,255,.85);">Consultations</span></div>
+        <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);background:rgba(255,255,255,.08);padding:2px 8px;border-radius:999px;">1</span>
+      </a>
+      <a href="AGFinTax Strategy Library.html" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;">
+        <div style="display:flex;align-items:center;gap:10px;"><svg width="18" height="18" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M14 3v5h5"></path></svg><span style="font-size:13.5px;font-weight:700;color:rgba(255,255,255,.85);">Strategy library</span></div>
+        <span style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);background:rgba(255,255,255,.08);padding:2px 8px;border-radius:999px;">86</span>
+      </a>
+    </div>
+    <div style="flex:1;"></div>
+    <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;">
+      <div style="font-size:12.5px;font-weight:800;margin-bottom:4px;">Plan queue</div>
+      <div style="font-size:11.5px;color:rgba(255,255,255,.55);font-weight:600;">1 review · 4 approved · 0 draft</div>
+    </div>
+  </div>
+
+  <div style="flex:1;min-width:0;">
+    <div style="position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #ece7de;">
+      <div style="padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <img src="assets/ag-fintax-logo.png" alt="AGFinTax logo" style="height:26px;width:auto;object-fit:contain;">
+          <div style="font-weight:800;font-size:15px;letter-spacing:-.01em;color:#1E1E5A;">AGFinTax</div>
+          <span style="color:#d6d0c4;">·</span>
+          <span style="font-size:10px;font-weight:800;letter-spacing:.04em;color:#F36222;background:rgba(243,98,34,.12);padding:2px 7px;border-radius:999px;">CPA</span>
+        </div>
+        <div style="flex:1;max-width:460px;display:flex;align-items:center;gap:8px;background:#f9f8f5;border:1px solid #ece7de;border-radius:12px;padding:9px 14px;color:#8b8ba3;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b8ba3" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4"></path></svg>
+          <span style="font-size:13px;flex:1;">Search... clients, plans, strategies</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E1E5A" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="text-align:right;"><div style="font-size:13px;font-weight:700;">Karthick Tamilselvam</div><div style="font-size:11.5px;color:#8b8ba3;">theet86@gmail.com</div></div>
+            <div style="width:34px;height:34px;border-radius:999px;background:linear-gradient(135deg,#1E1E5A,#F36222);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;">KT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:28px 32px 64px;">
+
+      <a href="AGFinTax Client Dashboard.html" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#5b5b78;margin-bottom:18px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5b5b78" stroke-width="2.5"><path d="M15 18l-6-6 6-6"></path></svg>
+        Back to clients
+      </a>
+
+      <div style="border-radius:22px;padding:28px 32px;margin-bottom:20px;background:linear-gradient(135deg,#fff 0%,#fff7f0 100%);border:1px solid #ece7de;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap;animation:heroIn .5s cubic-bezier(.22,1,.36,1) backwards;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:#eef2ff;color:#4338ca;white-space:nowrap;">{{ client.filing }} · {{ client.taxYear }} · {{ client.plan }}</span>
+            <span style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:{{ client.approvalBg }};color:{{ client.approvalColor }};white-space:nowrap;">{{ client.approvalLabel }}</span>
+            <span style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:{{ client.statusBg }};color:{{ client.statusColor }};white-space:nowrap;">● {{ client.consultStatus }}</span>
+          </div>
+          <div style="font-size:32px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;">{{ client.name }}</div>
+          <div style="font-size:13.5px;color:#8b8ba3;font-weight:600;margin-bottom:18px;">{{ client.email }} · Advisor: You</div>
+          <button onClick="{{ scrollToNotify }}" class="agf-btn" style="display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;background:#fff;border:1px solid #ece7de;font-size:13px;font-weight:700;color:#1E1E5A;cursor:pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E1E5A" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-9 8.4A8.5 8.5 0 1 1 21 11.5z"></path></svg>
+            Notify client
+          </button>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <div class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:16px;padding:16px 20px;min-width:140px;">
+            <div style="font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8b8ba3;margin-bottom:6px;">Confirmed savings</div>
+            <div style="font-size:26px;font-weight:800;color:#059669;">{{ savingsDisplay }}</div>
+            <div style="font-size:11.5px;color:#8b8ba3;font-weight:600;margin-top:2px;">{{ client.strategyCount }} strategies</div>
+          </div>
+          <div class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:16px;padding:16px 20px;min-width:110px;">
+            <div style="font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8b8ba3;margin-bottom:6px;">AGI</div>
+            <div style="font-size:26px;font-weight:800;">{{ agiDisplay }}</div>
+          </div>
+          <div class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:16px;padding:16px 20px;min-width:110px;">
+            <div style="font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8b8ba3;margin-bottom:6px;">MAGI</div>
+            <div style="font-size:26px;font-weight:800;">{{ magiDisplay }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start;">
+        <div style="display:flex;flex-direction:column;gap:20px;min-width:0;">
+
+          <div class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:26px;animation:fadeUp .5s ease .05s backwards;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:18px;font-weight:800;margin-bottom:3px;">Strategies</div>
+                <div style="font-size:12.5px;color:#8b8ba3;">{{ client.strategyCount }} in plan · loaded from <code style="background:#f5f2ec;padding:1px 6px;border-radius:5px;">snapshot_strategies</code> · edits write to <code style="background:#f5f2ec;padding:1px 6px;border-radius:5px;">advisor_approved_strategies</code></div>
+              </div>
+              <div style="display:flex;gap:10px;">
+                <button onClick="{{ openImport }}" class="agf-btn" style="display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:11px;background:#fff;border:1px solid #ece7de;font-size:13px;font-weight:700;color:#1E1E5A;cursor:pointer;white-space:nowrap;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E1E5A" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>Import from library
+                </button>
+                <button onClick="{{ onSaveChanges }}" class="agf-btn" style="display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:11px;background:#1E1E5A;border:none;font-size:13px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg>{{ saveLabel }}
+                </button>
+              </div>
+            </div>
+            <sc-if value="{{ client.hasStrategies }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;flex-direction:column;gap:14px;">
+                <sc-for list="{{ client.strategies }}" as="st" hint-placeholder-count="3">
+                  <div class="agf-strategy" style="border:1px solid {{ st.borderColor }};border-radius:14px;padding:18px 20px;animation:fadeUp .4s ease backwards;">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px;flex-wrap:wrap;">
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:{{ st.stateBg }};color:{{ st.stateColor }};white-space:nowrap;">{{ st.stateLabel }}</span>
+                        <span style="font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#8b8ba3;white-space:nowrap;">{{ st.category }}</span>
+                        <span style="font-size:10px;font-weight:700;padding:2px 7px;border:1px solid #ece7de;border-radius:6px;color:#8b8ba3;white-space:nowrap;">{{ st.irc }}</span>
+                      </div>
+                      <div style="text-align:right;flex-shrink:0;">
+                        <div style="font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8b8ba3;">{{ st.savingsLabel }}</div>
+                        <div style="font-size:17px;font-weight:800;color:#059669;">{{ st.savingsDisplay }}</div>
+                      </div>
+                    </div>
+                    <div style="font-size:14.5px;font-weight:800;margin-bottom:6px;">{{ st.name }}</div>
+                    <div style="font-size:12.5px;color:#5b5b78;line-height:1.6;margin-bottom:12px;">{{ st.description }}</div>
+                    <div style="display:flex;gap:28px;margin-bottom:14px;flex-wrap:wrap;">
+                      <div>
+                        <div style="font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8b8ba3;margin-bottom:5px;">Confidence</div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                          <div style="width:70px;height:5px;border-radius:999px;background:#f5f2ec;overflow:hidden;"><div style="height:100%;border-radius:999px;background:#059669;width:{{ st.confidence }}%;transform-origin:left;animation:growConfidence .7s ease backwards;"></div></div>
+                          <span style="font-size:12px;font-weight:700;">{{ st.confidence }}%</span>
+                        </div>
+                      </div>
+                      <div>
+                        <div style="font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8b8ba3;margin-bottom:5px;">Deadline</div>
+                        <div style="font-size:12.5px;font-weight:700;color:#F36222;">⚡ {{ st.deadline }}</div>
+                      </div>
+                      <div>
+                        <div style="font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8b8ba3;margin-bottom:5px;">Range</div>
+                        <div style="font-size:12.5px;font-weight:700;">{{ st.range }}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button onClick="{{ st.onEdit }}" class="agf-btn" style="display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:9px;background:#fff;border:1px solid #ece7de;font-size:12px;font-weight:700;color:#1E1E5A;cursor:pointer;">✎ Edit</button>
+                      <button onClick="{{ st.onDeleteClick }}" class="agf-btn" style="display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:9px;background:#fff;border:1px solid #fecaca;font-size:12px;font-weight:700;color:#ef4444;cursor:pointer;">🗑 Delete</button>
+                    </div>
+                    <sc-if value="{{ st.editing }}">
+                      <div style="margin-top:16px;background:#f9f8f5;border:1px solid #ece7de;border-radius:12px;padding:18px;animation:fadeUp .3s ease;">
+                        <div style="font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8b8ba3;margin-bottom:14px;">Edit strategy</div>
+                        <div style="font-size:12px;font-weight:700;color:#1E1E5A;margin-bottom:5px;">Title</div>
+                        <input value="{{ st.editTitle }}" onChange="{{ st.onEditTitle }}" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;margin-bottom:14px;"></input>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+                          <div>
+                            <div style="font-size:12px;font-weight:700;color:#1E1E5A;margin-bottom:5px;">Savings ($)</div>
+                            <input value="{{ st.editSavings }}" onChange="{{ st.onEditSavings }}" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;"></input>
+                          </div>
+                          <div>
+                            <div style="font-size:12px;font-weight:700;color:#1E1E5A;margin-bottom:5px;">Confidence (%)</div>
+                            <input value="{{ st.editConfidence }}" onChange="{{ st.onEditConfidence }}" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;"></input>
+                          </div>
+                        </div>
+                        <div style="font-size:12px;font-weight:700;color:#1E1E5A;margin-bottom:5px;">CPA notes</div>
+                        <textarea value="{{ st.editNotes }}" onChange="{{ st.onEditNotes }}" placeholder="e.g. Verified family HDHP — confirm coverage continues into Q4." rows="3" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;resize:vertical;margin-bottom:16px;"></textarea>
+                        <div style="display:flex;justify-content:flex-end;gap:10px;">
+                          <button onClick="{{ st.onCancelEdit }}" class="agf-btn" style="padding:9px 16px;border-radius:9px;background:#fff;border:1px solid #ece7de;font-size:12.5px;font-weight:700;color:#5b5b78;cursor:pointer;">Cancel</button>
+                          <button onClick="{{ st.onSaveEdit }}" class="agf-btn" style="padding:9px 18px;border-radius:9px;background:#1E1E5A;border:none;font-size:12.5px;font-weight:700;color:#fff;cursor:pointer;">Save</button>
+                        </div>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ !client.hasStrategies }}">
+              <div style="border:1.5px dashed #ece7de;border-radius:14px;padding:44px 20px;text-align:center;font-size:14px;color:#8b8ba3;">
+                No strategies in this plan. <a href="AGFinTax Strategy Library.html">Import from library →</a>
+              </div>
+            </sc-if>
+          </div>
+
+          <div class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:24px 26px;font-size:13.5px;color:#8b8ba3;font-weight:600;animation:fadeUp .5s ease .1s backwards;">
+            No processed document found for this client.
+          </div>
+
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;min-width:0;">
+
+          <div class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:22px;animation:fadeUp .5s ease .1s backwards;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F36222;margin-bottom:14px;">Plan approval</div>
+            <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:#8b8ba3;font-weight:600;">Confirmed savings</span><span style="font-weight:800;">{{ savingsDisplay }}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:#8b8ba3;font-weight:600;">Strategies</span><span style="font-weight:800;">{{ client.strategyCount }}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:#8b8ba3;font-weight:600;">AGI</span><span style="font-weight:800;">{{ agiDisplay }}</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:#8b8ba3;font-weight:600;">MAGI</span><span style="font-weight:800;">{{ magiDisplay }}</span></div>
+            </div>
+            <sc-if value="{{ client.isApproved }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:flex-start;gap:9px;background:#ecfdf5;border-radius:12px;padding:12px 14px;animation:popCheck .3s ease backwards;">
+                <div style="width:18px;height:18px;border-radius:999px;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;">✓</div>
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;color:#059669;">Plan approved</div>
+                  <div style="font-size:11.5px;color:#5b5b78;line-height:1.5;">Implementation unlocked. Use report preview to re-release the PDF if needed.</div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ !client.isApproved }}">
+              <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8b8ba3;margin-bottom:8px;">Advisor notes</div>
+              <textarea value="{{ notes }}" onChange="{{ onNotesChange }}" placeholder="Notes visible to client. Required when requesting changes." rows="3" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:12.5px;color:#1E1E5A;resize:vertical;margin-bottom:16px;"></textarea>
+              <div style="display:flex;flex-direction:column;gap:9px;">
+                <button onClick="{{ onApprove }}" class="agf-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:#059669;border:none;font-size:13.5px;font-weight:700;color:#fff;cursor:pointer;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="10"></circle></svg>Approve &amp; release to client
+                </button>
+                <button onClick="{{ onRequestChanges }}" class="agf-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:#fff;border:1px solid #ece7de;font-size:13.5px;font-weight:700;color:#1E1E5A;cursor:pointer;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E1E5A" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v5l3 3"></path></svg>Request changes
+                </button>
+                <button onClick="{{ onReject }}" class="agf-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:#fff;border:1px solid #fecaca;font-size:13.5px;font-weight:700;color:#ef4444;cursor:pointer;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M15 9l-6 6M9 9l6 6"></path></svg>Reject plan
+                </button>
+              </div>
+              <sc-if value="{{ approvalMessage }}">
+                <div style="margin-top:12px;font-size:12px;font-weight:700;color:#059669;background:#ecfdf5;padding:9px 12px;border-radius:9px;animation:fadeUp .3s ease;">{{ approvalMessage }}</div>
+              </sc-if>
+            </sc-if>
+            <div style="font-size:11px;color:#8b8ba3;line-height:1.6;margin-top:12px;">Approve &amp; release unlocks implementation, generates the PDF, and sends the client one email. Request changes / reject need notes; client is notified on their dashboard.</div>
+          </div>
+
+          <div class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:22px;animation:fadeUp .5s ease .15s backwards;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F36222;margin-bottom:12px;">Report release</div>
+            <sc-if value="{{ client.isApproved }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:flex-start;gap:9px;background:#ecfdf5;border-radius:12px;padding:12px 14px;margin-bottom:14px;animation:popCheck .3s ease backwards;">
+                <div style="width:18px;height:18px;border-radius:999px;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;">✓</div>
+                <div>
+                  <div style="font-size:12.5px;font-weight:800;color:#059669;">Report released</div>
+                  <div style="font-size:11.5px;color:#5b5b78;line-height:1.5;">PDF stored · client can download from their app.</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <button class="agf-btn" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:10px;background:#fff;border:1px solid #ece7de;font-size:12.5px;font-weight:700;color:#1E1E5A;cursor:pointer;">↗ Open PDF</button>
+                <button class="agf-btn" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:10px;background:#fff;border:1px solid #ece7de;font-size:12.5px;font-weight:700;color:#1E1E5A;cursor:pointer;">↗ Client link</button>
+                <button class="agf-btn" style="display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:10px;background:#fff;border:1px solid #ece7de;font-size:12.5px;font-weight:700;color:#5b5b78;cursor:pointer;">↻ Regenerate</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{ !client.isApproved }}">
+              <div style="display:flex;align-items:center;gap:10px;font-size:12.5px;color:#8b8ba3;font-weight:600;line-height:1.5;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b0b0c4" stroke-width="1.8" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                Approve the plan to enable PDF report generation.
+              </div>
+            </sc-if>
+          </div>
+
+          <div id="notify-card" class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:22px;animation:fadeUp .5s ease .2s backwards;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F36222;margin-bottom:10px;">Notify client</div>
+            <div style="font-size:12.5px;color:#8b8ba3;line-height:1.6;margin-bottom:14px;">Sends an in-app notification to <strong style="color:#1E1E5A;">{{ client.name }}</strong> — and an email if outbound email is enabled. They'll see it in their notification bell.</div>
+            <textarea value="{{ notifyMsg }}" onChange="{{ onNotifyChange }}" placeholder="e.g. Please upload your Q4 brokerage statement before our call..." rows="3" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:12.5px;color:#1E1E5A;resize:vertical;margin-bottom:12px;"></textarea>
+            <button onClick="{{ onSendNotify }}" class="agf-btn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border-radius:12px;background:#F36222;border:none;font-size:13.5px;font-weight:700;color:#fff;cursor:pointer;margin-bottom:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"></path></svg>{{ sendLabel }}
+            </button>
+            <div style="font-size:11px;color:#b0b0c4;text-align:center;">⌘⏎ to send</div>
+          </div>
+
+          <div class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:22px;animation:fadeUp .5s ease .25s backwards;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F36222;margin-bottom:12px;">Consultation</div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:32px;height:32px;border-radius:10px;background:#fff0e6;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F36222" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></div>
+              <div>
+                <div style="font-size:13.5px;font-weight:800;">{{ client.consultDetail }}</div>
+                <div style="font-size:11.5px;color:#8b8ba3;font-weight:600;">30 min · Google Meet</div>
+              </div>
+              <span style="margin-left:auto;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:{{ client.statusBg }};color:{{ client.statusColor }};white-space:nowrap;">{{ client.consultStatus }}</span>
+            </div>
+            <div style="font-size:12px;color:#8b8ba3;line-height:1.6;">{{ client.consultNote }}</div>
+          </div>
+
+          <div class="agf-card" style="background:#fff;border:1px solid #ece7de;border-radius:18px;padding:22px;animation:fadeUp .5s ease .3s backwards;">
+            <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F36222;margin-bottom:14px;">Activity</div>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <sc-for list="{{ activity }}" as="a" hint-placeholder-count="2">
+                <div style="display:flex;gap:12px;padding-bottom:16px;position:relative;animation:fadeUp .4s ease backwards;">
+                  <div style="display:flex;flex-direction:column;align-items:center;">
+                    <div style="width:8px;height:8px;border-radius:999px;background:#F36222;animation:pulseDot 2s infinite;flex-shrink:0;margin-top:3px;"></div>
+                    <sc-if value="{{ a.showLine }}"><div style="width:1.5px;flex:1;background:#ece7de;transform-origin:top;animation:drawLine .4s ease;"></div></sc-if>
+                  </div>
+                  <div>
+                    <div style="font-size:13px;font-weight:700;">{{ a.label }}</div>
+                    <div style="font-size:11.5px;color:#8b8ba3;font-weight:600;">{{ a.when }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ importOpen }}">
+    <div onClick="{{ closeImport }}" style="position:fixed;inset:0;background:rgba(30,30,90,.3);z-index:95;display:flex;align-items:center;justify-content:center;">
+      <div onClick="{{ stopProp }}" style="width:520px;max-width:92vw;max-height:82vh;background:#fff;border-radius:20px;box-shadow:0 30px 60px rgba(30,30,90,.25);overflow:hidden;display:flex;flex-direction:column;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;padding:24px 26px 18px;border-bottom:1px solid #f5f2ec;">
+          <div>
+            <div style="font-size:19px;font-weight:800;margin-bottom:3px;">Import strategy</div>
+            <div style="font-size:12.5px;color:#8b8ba3;">From the AGFinTax strategy database</div>
+          </div>
+          <button onClick="{{ closeImport }}" style="border:none;background:#f5f2ec;width:30px;height:30px;border-radius:9px;cursor:pointer;color:#8b8ba3;font-size:15px;flex-shrink:0;">✕</button>
+        </div>
+        <div style="overflow-y:auto;padding:18px 26px 26px;display:flex;flex-direction:column;gap:12px;">
+          <sc-for list="{{ library }}" as="lib" hint-placeholder-count="5">
+            <div class="agf-strategy" style="border:1px solid #ece7de;border-radius:14px;padding:16px 18px;">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap;">
+                <span style="font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#059669;white-space:nowrap;">Eligible</span>
+                <span style="font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#8b8ba3;white-space:nowrap;">{{ lib.category }}</span>
+                <span style="font-size:10px;font-weight:700;padding:2px 7px;border:1px solid #ece7de;border-radius:6px;color:#8b8ba3;white-space:nowrap;">{{ lib.irc }}</span>
+              </div>
+              <div style="font-size:14.5px;font-weight:800;margin-bottom:5px;">{{ lib.name }}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+                <div style="font-size:12px;color:#8b8ba3;font-weight:600;">Used in {{ lib.usedCount }} similar plans · est. {{ lib.estDisplay }}</div>
+                <button onClick="{{ lib.onAdd }}" class="agf-btn" style="display:flex;align-items:center;gap:6px;padding:8px 15px;border-radius:9px;background:{{ lib.btnBg }};border:none;font-size:12.5px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;">{{ lib.btnLabel }}</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ deleteTarget }}">
+    <div onClick="{{ cancelDelete }}" style="position:fixed;inset:0;background:rgba(30,30,90,.35);z-index:98;display:flex;align-items:center;justify-content:center;">
+      <div onClick="{{ stopProp }}" style="width:400px;max-width:90vw;background:#fff;border-radius:18px;padding:26px;box-shadow:0 30px 60px rgba(30,30,90,.25);animation:popCheck .2s ease;">
+        <div style="width:40px;height:40px;border-radius:12px;background:#fef2f2;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg>
+        </div>
+        <div style="font-size:16.5px;font-weight:800;margin-bottom:6px;">Delete strategy?</div>
+        <div style="font-size:13px;color:#5b5b78;line-height:1.6;margin-bottom:22px;">This removes <strong style="color:#1E1E5A;">{{ deleteTarget.name }}</strong> from {{ client.name }}'s plan and recalculates confirmed savings. This can't be undone.</div>
+        <div style="display:flex;gap:10px;">
+          <button onClick="{{ cancelDelete }}" class="agf-btn" style="flex:1;padding:11px;border-radius:11px;background:#fff;border:1px solid #ece7de;font-size:13px;font-weight:700;color:#5b5b78;cursor:pointer;">Cancel</button>
+          <button onClick="{{ confirmDelete }}" class="agf-btn" style="flex:1;padding:11px;border-radius:11px;background:#ef4444;border:none;font-size:13px;font-weight:700;color:#fff;cursor:pointer;">Delete</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const LIBRARY = [
+  { key: '1031-exchange', name: '1031 Exchange', category: 'INVESTABLE GAINS', irc: 'IRC 1031', min: 5000, max: 100000 },
+  { key: '403b-contributions', name: '403(b) Contributions', category: 'RETIREMENT', irc: 'IRC 403(b)', min: 1100, max: 7440 },
+  { key: '412e3-plan', name: 'Section 412(e)(3) Plan', category: 'RETIREMENT', irc: 'IRC 412(e)(3)', min: 5000, max: 30000 },
+  { key: '529-plan', name: '529 Education Savings Plan', category: 'EDUCATION', irc: 'IRC 529, IRS Topic 313', min: 500, max: 5000 },
+  { key: 'accountable-plan', name: 'Accountable Plan', category: 'BUSINESS DEDUCTIONS', irc: 'IRC 62', min: 1000, max: 10000 },
+  { key: 'qbi-deduction', name: 'QBI Deduction (Section 199A)', category: 'BUSINESS DEDUCTIONS', irc: 'IRC 199A', min: 2000, max: 50000 },
+  { key: 'backdoor-roth', name: 'Backdoor Roth IRA', category: 'RETIREMENT', irc: 'IRC 408A', min: 800, max: 6500 },
+];
+
+let _sid = 0;
+const S = (name, category, irc, savingsLabel, savings, confidence, deadline, range, description) => ({
+  key: 's' + (_sid++),
+  name, category, irc, savingsLabel, savings, savingsDisplay: '$' + savings.toLocaleString(),
+  confidence, deadline, range, description,
+  stateLabel: 'Processing', stateBg: '#fffbeb', stateColor: '#d97706', borderColor: '#f5decb',
+});
+
+const SAI_STRATEGIES = [
+  S('Estimated Tax Payments', 'COMPLIANCE', 'IRC 6654', 'TAX SAVINGS', 245, 100, '~30 days', '$92 – $1,000', 'Your 2025 return shows a balance due of $4,602 with no estimated tax payments recorded. The IRS charges an underpayment penalty on this amount under IRC Section 6654 — quarterly payments of $1,150 going forward would eliminate the penalty. Your next estimated payment deadline is Sep 15, 2026.'),
+  S('Self-Employed Health Insurance', 'DEDUCTIONS', 'IRC 162(l)', 'TAX SAVINGS', 2640, 98, '~90 days', '$1,500 – $4,000', 'Your 2025 return shows self-employment income — health insurance premiums paid without employer coverage qualify for a 100% above-the-line deduction under IRC Section 162(l). This deduction reduces your AGI directly, providing a benefit not available to W-2 employees who must itemize medical expenses above 7.5% of AGI. The deduction applies to premiums paid for yourself, your spouse, and dependents.'),
+  S('Self Directed Retirement Funds', 'RETIREMENT', 'IRC 408, IRC 401(a)', 'TAX SAVINGS', 2328, 98, '~90 days', '$0 – $20,000', 'Your 2025 return shows Schedule C net income of $52,900 from self-employment. As your own employer, the IRS allows a SEP-IRA contribution of approximately 20% of net self-employment income under IRC Section 408(k) — a direct above-the-line deduction from AGI. This contribution can be made until your tax filing deadline including extensions — Oct 15, 2026.'),
+  S('Donor-Advised Fund', 'CHARITY', 'IRC 170', 'TAX SAVINGS', 2090, 98, '~90 days', '$1,000 – $20,000', 'Your 2025 return shows charitable giving of $10,000 and AGI of $242,757. A Donor-Advised Fund allows you to contribute a lump sum now for an immediate deduction under IRC Section 170, then distribute to charities over multiple years at your direction. Bunching several years of charitable giving into one DAF contribution maximizes the deduction at your current 22% rate.'),
+  S('Child Roth IRA', 'RETIREMENT', 'IRC 408A', 'FUTURE BENEFIT', 44020, 98, '~90 days', '$0 – $21,521', 'Your 2025 return shows 1 children — if they have earned income, a custodial Roth IRA provides decades of tax-free compounding starting now. Contributions up to the lesser of $7,000 or the child\u2019s earned income grow completely tax-free under IRC Section 408A, with no required minimum distributions. Opening a Roth IRA for a child with earned income this year begins compounding that will accumulate tax-free for 50+ years.'),
+  S('Child Tax Credit', 'CREDITS', 'IRC 24', 'TAX SAVINGS', 0, 95, '~30 days', '$0 – $2,200', 'Your 2025 return shows 1 qualifying children — each qualifies for the Child Tax Credit under IRC Section 24. The credit reduces your tax liability by up to $2,200 per qualifying child — a direct dollar-for-dollar reduction against tax owed, not a deduction. The refundable portion (Additional Child Tax Credit) may generate a refund even if your tax liability is reduced to zero.'),
+];
+
+const VEERU_STRATEGIES = [
+  S('HSA Maximization', 'RETIREMENT', 'IRC 223', 'TAX SAVINGS', 1200, 92, '~45 days', '$1,200 – $8,300', 'Your return shows eligibility for a high-deductible health plan with room left on your HSA contribution. Maxing the remaining allowance shelters income now and grows tax-free for future medical costs.'),
+  S('Accountable Plan', 'BUSINESS DEDUCTIONS', 'IRC 62', 'TAX SAVINGS', 800, 88, '~60 days', '$500 – $2,000', 'Formalizing a reimbursement plan for your home-office and mileage expenses lets your business reimburse you tax-free instead of paying it as taxable wages.'),
+];
+
+const CLIENTS = {
+  'rsai242892@gmail.com': { name: 'Sai', email: 'rsai242892@gmail.com', filing: 'MFJ', taxYear: 'TY2025', plan: 'Default_plan', agi: 242757, magi: 242757, savings: 7058, strategyCount: 6, hasStrategies: true, strategies: SAI_STRATEGIES, isApproved: true, consultStatus: 'Scheduled', consultDetail: 'Wed, Jul 22 · 9:40 PM', consultNote: 'Session confirmed — plan will be reviewed live with the client.', statusBg: '#fffbeb', statusColor: '#d97706' },
+  'raghudo888@gmail.com': { name: 'Sai Raghavendra', email: 'raghudo888@gmail.com', filing: 'MFJ', taxYear: 'TY2025', plan: 'Default_plan', agi: 242757, magi: 242757, savings: 7303, strategyCount: 6, hasStrategies: true, strategies: SAI_STRATEGIES, isApproved: true, consultStatus: 'Completed', consultDetail: 'Not booked', consultNote: 'Client has not booked a follow-up consultation slot yet.', statusBg: '#ecfdf5', statusColor: '#059669' },
+  'raghupu806@gmail.com': { name: 'Sai Raghavendra', email: 'raghupu806@gmail.com', filing: 'MFJ', taxYear: 'TY2025', plan: 'Default_plan', agi: 242757, magi: 242757, savings: 7303, strategyCount: 6, hasStrategies: true, strategies: SAI_STRATEGIES, isApproved: true, consultStatus: 'Completed', consultDetail: 'Not booked', consultNote: 'Client has not booked a follow-up consultation slot yet.', statusBg: '#ecfdf5', statusColor: '#059669' },
+  'scholarlyhub2@gmail.com': { name: 'Sai Raghavendra', email: 'scholarlyhub2@gmail.com', filing: 'MFJ', taxYear: 'TY2025', plan: 'Default_plan', agi: 254113, magi: 254113, savings: 0, strategyCount: 0, hasStrategies: false, strategies: [], isApproved: true, consultStatus: 'Completed', consultDetail: 'Not booked', consultNote: 'Client has not booked a follow-up consultation slot yet.', statusBg: '#ecfdf5', statusColor: '#059669' },
+  'kveeru@gmail.com': { name: 'veeru', email: 'kveeru@gmail.com', filing: 'MFJ', taxYear: 'TY2025', plan: 'Default_plan', agi: 55000, magi: 0, savings: 2000, strategyCount: 2, hasStrategies: true, strategies: VEERU_STRATEGIES, isApproved: false, consultStatus: 'Scheduled', consultDetail: 'Not booked', consultNote: 'Client has not booked a consultation slot yet. First consultation free — follow-up pricing surfaces after report release.', statusBg: '#fffbeb', statusColor: '#d97706' },
+};
+
+class Component extends DCLogic {
+  state = { notes: '', notifyMsg: '', saving: false, sending: false, approvalMessage: '', importOpen: false, addedKeys: {}, addedStrategies: [], editingKey: null, editDraft: {}, overrides: {}, deleteKey: null, deletedKeys: {} };
+
+  onNotesChange(e) { this.setState({ notes: e.target.value }); }
+  onNotifyChange(e) { this.setState({ notifyMsg: e.target.value }); }
+  scrollToNotify() { document.getElementById('notify-card').scrollIntoView({ block: 'center' }); }
+
+  onSaveChanges() {
+    this.setState({ saving: true });
+    setTimeout(() => this.setState({ saving: false }), 1200);
+  }
+  onSendNotify() {
+    if (this.state.sending) return;
+    this.setState({ sending: true });
+    setTimeout(() => this.setState({ sending: false, notifyMsg: '' }), 1200);
+  }
+  onApprove() { this.setState(s => ({ approvalMessage: 'Plan approved — client notified and report generated.' })); }
+  onRequestChanges() { this.setState({ approvalMessage: 'Change request sent to client.' }); }
+  onReject() { this.setState({ approvalMessage: 'Plan rejected. Client notified.' }); }
+  openImport() { this.setState({ importOpen: true }); }
+  closeImport() { this.setState({ importOpen: false }); }
+  stopProp(e) { e.stopPropagation(); }
+  addFromLibrary(lib) {
+    if (this.state.addedKeys[lib.key]) return;
+    const est = Math.round((lib.min + lib.max) / 2);
+    const newStrategy = S(lib.name, lib.category, lib.irc, 'TAX SAVINGS', est, 90, '~60 days', '$' + lib.min.toLocaleString() + ' – $' + lib.max.toLocaleString(), 'Imported from the strategy library. Review and confirm before releasing to the client.');
+    this.setState(s => ({ addedKeys: { ...s.addedKeys, [lib.key]: true }, addedStrategies: [...s.addedStrategies, newStrategy] }));
+  }
+  startEdit(st) { this.setState({ editingKey: st.key, editDraft: { title: st.name, savings: String(st.savings), confidence: String(st.confidence), notes: this.state.editDraft.notes && this.state.editingKey === st.key ? this.state.editDraft.notes : '' } }); }
+  cancelEdit() { this.setState({ editingKey: null }); }
+  saveEdit(st) {
+    const d = this.state.editDraft;
+    this.setState(s => ({
+      editingKey: null,
+      overrides: { ...s.overrides, [st.key]: { name: d.title, savings: Number(d.savings) || 0, confidence: Number(d.confidence) || 0 } },
+    }));
+  }
+  setDraft(field, value) { this.setState(s => ({ editDraft: { ...s.editDraft, [field]: value } })); }
+  askDelete(st) { this.setState({ deleteKey: st.key }); }
+  cancelDelete() { this.setState({ deleteKey: null }); }
+  confirmDelete() { this.setState(s => ({ deletedKeys: { ...s.deletedKeys, [s.deleteKey]: true }, deleteKey: null })); }
+
+  renderVals() {
+    const s = this.state;
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get('client');
+    const client = CLIENTS[key] || CLIENTS['rsai242892@gmail.com'];
+    const rawStrategies = [...client.strategies, ...s.addedStrategies].filter(st => !s.deletedKeys[st.key]).map(st => {
+      const ov = s.overrides[st.key];
+      return ov ? { ...st, name: ov.name, savings: ov.savings, savingsDisplay: '$' + ov.savings.toLocaleString(), confidence: ov.confidence } : st;
+    });
+    const mergedStrategies = rawStrategies.map(st => ({
+      ...st, editing: s.editingKey === st.key,
+      editTitle: s.editingKey === st.key ? s.editDraft.title : '', onEditTitle: (e) => this.setDraft('title', e.target.value),
+      editSavings: s.editingKey === st.key ? s.editDraft.savings : '', onEditSavings: (e) => this.setDraft('savings', e.target.value),
+      editConfidence: s.editingKey === st.key ? s.editDraft.confidence : '', onEditConfidence: (e) => this.setDraft('confidence', e.target.value),
+      editNotes: s.editingKey === st.key ? s.editDraft.notes : '', onEditNotes: (e) => this.setDraft('notes', e.target.value),
+      onEdit: () => this.startEdit(st), onCancelEdit: () => this.cancelEdit(), onSaveEdit: () => this.saveEdit(st),
+      onDeleteClick: () => this.askDelete(st),
+    }));
+    const mergedSavings = mergedStrategies.filter(x => x.savingsLabel === 'TAX SAVINGS').reduce((a, x) => a + x.savings, 0);
+    const approvalLabel = client.isApproved ? '✓ Plan approved' : '◷ Pending review';
+    const library = LIBRARY.map(lib => ({
+      ...lib, estDisplay: '$' + Math.round((lib.min + lib.max) / 2).toLocaleString(), usedCount: 0,
+      btnLabel: s.addedKeys[lib.key] ? '✓ Added' : '+ Add to plan', btnBg: s.addedKeys[lib.key] ? '#8b8ba3' : '#059669',
+      onAdd: () => this.addFromLibrary(lib),
+    }));
+    return {
+      client: { ...client, strategies: mergedStrategies, hasStrategies: mergedStrategies.length > 0, strategyCount: mergedStrategies.length, savings: mergedSavings, approvalLabel, approvalBg: client.isApproved ? '#ecfdf5' : '#fff0e6', approvalColor: client.isApproved ? '#059669' : '#F36222' },
+      savingsDisplay: '$' + mergedSavings.toLocaleString(),
+      agiDisplay: '$' + client.agi.toLocaleString(),
+      magiDisplay: '$' + client.magi.toLocaleString(),
+      importOpen: s.importOpen, openImport: () => this.openImport(), closeImport: () => this.closeImport(), stopProp: (e) => this.stopProp(e), library,
+      deleteTarget: mergedStrategies.find(st => st.key === s.deleteKey) || null,
+      cancelDelete: () => this.cancelDelete(), confirmDelete: () => this.confirmDelete(),
+      notes: s.notes, onNotesChange: (e) => this.onNotesChange(e),
+      notifyMsg: s.notifyMsg, onNotifyChange: (e) => this.onNotifyChange(e),
+      scrollToNotify: () => this.scrollToNotify(),
+      onSaveChanges: () => this.onSaveChanges(), saveLabel: s.saving ? 'Saving...' : 'Save changes',
+      onSendNotify: () => this.onSendNotify(), sendLabel: s.sending ? 'Sending...' : 'Send notification',
+      onApprove: () => this.onApprove(), onRequestChanges: () => this.onRequestChanges(), onReject: () => this.onReject(),
+      approvalMessage: s.approvalMessage,
+      activity: [
+        { label: 'Planning session started', when: '4 days ago', showLine: true },
+        { label: 'Awaiting your review', when: '4 days ago', showLine: false },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

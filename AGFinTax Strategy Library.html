@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#FAF8F5; font-family:'Satoshi',sans-serif; -webkit-font-smoothing:antialiased; }
+  *, *::before, *::after { box-sizing:border-box; }
+  button, input, select, textarea { font-family:'Satoshi',sans-serif; }
+  a { color:#F36222; text-decoration:none; }
+  a:hover { color:#c94f1a; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#FAF8F5;color:#1E1E5A;display:flex;">
+
+  <div style="width:250px;flex-shrink:0;background:#1E1E5A;color:#fff;height:100vh;position:sticky;top:0;display:flex;flex-direction:column;padding:22px 20px 20px;overflow-y:auto;">
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:32px;">
+      <img src="assets/ag-fintax-logo.png" alt="AGFinTax logo" style="height:24px;width:auto;object-fit:contain;filter:brightness(0) invert(1);">
+      <div style="font-weight:800;font-size:15px;letter-spacing:-.01em;">AGFinTax</div>
+      <span style="font-size:10px;font-weight:800;letter-spacing:.04em;color:#F36222;background:rgba(243,98,34,.15);padding:2px 7px;border-radius:999px;">CPA</span>
+    </div>
+
+    <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);margin:0 0 10px 4px;">Workspace</div>
+    <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:22px;">
+      <sc-for list="{{ workspaceNav }}" as="w" hint-placeholder-count="3">
+        <a href="{{ w.href }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:10px;background:{{ w.bg }};cursor:pointer;text-decoration:none;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:18px;height:18px;color:{{ w.iconColor }};" dangerouslySetInnerHTML="{{ w.icon }}"></div>
+            <span style="font-size:13.5px;font-weight:700;color:{{ w.textColor }};">{{ w.label }}</span>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:{{ w.countColor }};background:{{ w.countBg }};padding:2px 8px;border-radius:999px;">{{ w.count }}</span>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4);margin:0 0 10px 4px;">Plan status</div>
+    <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;">
+        <div style="display:flex;align-items:center;gap:9px;"><div style="width:7px;height:7px;border-radius:999px;background:#F36222;"></div><span style="font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85);">Needs review</span></div>
+        <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,.5);">1</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;">
+        <div style="display:flex;align-items:center;gap:9px;"><div style="width:7px;height:7px;border-radius:999px;background:#22c55e;"></div><span style="font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85);">Approved</span></div>
+        <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,.5);">4</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;">
+        <div style="display:flex;align-items:center;gap:9px;"><div style="width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.3);"></div><span style="font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85);">Draft</span></div>
+        <span style="font-size:12px;font-weight:700;color:rgba(255,255,255,.5);">0</span>
+      </div>
+    </div>
+
+    <div style="flex:1;"></div>
+
+    <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;">
+      <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="#F36222"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"></path></svg>
+        <span style="font-size:12.5px;font-weight:800;">Plan queue</span>
+      </div>
+      <div style="font-size:11.5px;color:rgba(255,255,255,.55);font-weight:600;">1 review · 4 approved · 0 draft</div>
+    </div>
+  </div>
+
+  <div style="flex:1;min-width:0;">
+
+    <div style="position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #ece7de;">
+      <div style="padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+          <img src="assets/ag-fintax-logo.png" alt="AGFinTax logo" style="height:26px;width:auto;object-fit:contain;">
+          <div style="font-weight:800;font-size:15px;letter-spacing:-.01em;color:#1E1E5A;">AGFinTax</div>
+          <span style="color:#d6d0c4;">·</span>
+          <span style="font-size:10px;font-weight:800;letter-spacing:.04em;color:#F36222;background:rgba(243,98,34,.12);padding:2px 7px;border-radius:999px;">CPA</span>
+        </div>
+        <div style="flex:1;max-width:460px;display:flex;align-items:center;gap:8px;background:#f9f8f5;border:1px solid #ece7de;border-radius:12px;padding:9px 14px;color:#8b8ba3;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b8ba3" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4"></path></svg>
+          <span style="font-size:13px;flex:1;">Search... clients, plans, strategies</span>
+          <span style="font-size:11px;font-weight:700;background:#f5f2ec;padding:2px 7px;border-radius:6px;color:#b0b0c4;">⌘K</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E1E5A" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="text-align:right;">
+              <div style="font-size:13px;font-weight:700;">Karthick Tamilselvam</div>
+              <div style="font-size:11.5px;color:#8b8ba3;">theet86@gmail.com</div>
+            </div>
+            <div style="width:34px;height:34px;border-radius:999px;background:linear-gradient(135deg,#1E1E5A,#F36222);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;flex-shrink:0;">KT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:28px 32px 64px;">
+
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;">
+        <div>
+          <h1 style="font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px;">Strategy library</h1>
+          <p style="font-size:14px;color:#8b8ba3;margin:0;">Browse the AGFinTax strategy database — {{ total }} active strategies.</p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button onClick="{{ openNew }}" style="display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;background:#1E1E5A;color:#fff;border:none;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+            New strategy
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #ece7de;border-radius:12px;padding:4px;">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+            <button onClick="{{ t.onClick }}" style="padding:8px 14px;border-radius:9px;border:none;background:{{ t.bg }};color:{{ t.color }};font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">{{ t.label }} <span style="color:{{ t.countColor }};">{{ t.count }}</span></button>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex:0 1 420px;max-width:420px;margin-left:auto;background:#fff;border:1px solid #ece7de;border-radius:12px;padding:9px 14px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b8ba3" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4-4"></path></svg>
+          <input value="{{ search }}" onChange="{{ onSearch }}" placeholder="Search all columns..." style="font-size:13px;flex:1;border:none;outline:none;background:transparent;color:#1E1E5A;"></input>
+        </div>
+        <button onClick="{{ toggleFilters }}" style="display:flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;background:{{ filterBg }};border:1px solid {{ filterBorder }};font-size:12.5px;font-weight:700;color:{{ filterColor }};cursor:pointer;white-space:nowrap;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{ filterColor }}" stroke-width="2"><path d="M4 5h16M7 12h10M10 19h4"></path></svg>
+          Filters<sc-if value="{{ activeFilterCount }}"><span> ({{ activeFilterCount }})</span></sc-if>
+        </button>
+        <span style="font-size:12.5px;font-weight:700;color:#8b8ba3;white-space:nowrap;">{{ filteredCount }} strategies</span>
+      </div>
+
+      <div style="background:#fff;border:1px solid #ece7de;border-radius:18px;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:40px 1.4fr 1fr 0.7fr 1fr 0.8fr 0.8fr 1fr 2fr;gap:10px;padding:12px 22px;border-bottom:1px solid #f5f2ec;">
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;">#</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;">STRATEGY NAME</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;">CATEGORY</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;">TIER</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;">FORMULA</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;">MIN</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;">MAX</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;">IRC</span>
+          <span style="font-size:11px;font-weight:800;letter-spacing:.05em;color:#8b8ba3;">DESCRIPTION</span>
+        </div>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:40px 1.4fr 1fr 0.7fr 1fr 0.8fr 0.8fr 1fr 2fr;gap:10px;padding:16px 22px;border-bottom:1px solid #f5f2ec;border-left:3px solid {{ r.accent }};background:{{ r.rowBg }};align-items:start;animation:fadeUp .4s ease backwards;">
+            <span style="font-size:13px;font-weight:700;color:#8b8ba3;">{{ r.n }}</span>
+            <div>
+              <div style="font-size:13.5px;font-weight:800;">{{ r.name }}</div>
+              <div style="font-size:11px;color:#b0b0c4;">{{ r.key }}</div>
+            </div>
+            <span style="font-size:12.5px;color:#5b5b78;font-weight:600;">{{ r.category }}</span>
+            <span style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:{{ r.tierBg }};color:{{ r.tierColor }};display:inline-block;">{{ r.tier }}</span>
+            <div>
+              <button onClick="{{ r.onToggle }}" style="border:none;background:none;color:#F36222;font-size:12.5px;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;gap:4px;">{{ r.formulaLabel }} <span>{{ r.caret }}</span></button>
+              <sc-if value="{{ r.open }}">
+                <div style="margin-top:8px;background:#f5f2ec;border-radius:10px;padding:10px 12px;font-size:11.5px;color:#5b5b78;font-family:monospace;line-height:1.5;">{{ r.formula }}</div>
+              </sc-if>
+            </div>
+            <span style="font-size:13px;font-weight:700;">{{ r.minDisplay }}</span>
+            <span style="font-size:13px;font-weight:700;">{{ r.maxDisplay }}</span>
+            <span style="font-size:12px;color:#8b8ba3;font-weight:600;">{{ r.irc }}</span>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+              <span style="font-size:12.5px;color:#5b5b78;line-height:1.5;">{{ r.description }}</span>
+              <button onClick="{{ r.onEdit }}" style="flex-shrink:0;display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:8px;background:#fff;border:1px solid #ece7de;font-size:11.5px;font-weight:700;color:#1E1E5A;cursor:pointer;">Edit</button>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noResults }}">
+          <div style="padding:50px 20px;text-align:center;color:#8b8ba3;font-size:13.5px;font-weight:600;">No strategies match your search or filters.</div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ showPagination }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;flex-wrap:wrap;">
+          <span style="font-size:12.5px;color:#8b8ba3;font-weight:600;">{{ pageRangeLabel }}</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button onClick="{{ onPrevPage }}" disabled="{{ isFirstPage }}" style="padding:8px 12px;border-radius:9px;border:1px solid #ece7de;background:#fff;font-size:12.5px;font-weight:700;color:{{ prevColor }};cursor:{{ prevCursor }};">‹ Prev</button>
+            <sc-for list="{{ pageNumbers }}" as="pg" hint-placeholder-count="3">
+              <button onClick="{{ pg.onClick }}" style="width:32px;height:32px;border-radius:9px;border:1px solid {{ pg.border }};background:{{ pg.bg }};font-size:12.5px;font-weight:700;color:{{ pg.color }};cursor:pointer;">{{ pg.label }}</button>
+            </sc-for>
+            <button onClick="{{ onNextPage }}" disabled="{{ isLastPage }}" style="padding:8px 12px;border-radius:9px;border:1px solid #ece7de;background:#fff;font-size:12.5px;font-weight:700;color:{{ nextColor }};cursor:{{ nextCursor }};">Next ›</button>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+
+  <sc-if value="{{ filtersOpen }}">
+    <div onClick="{{ closeFilters }}" style="position:fixed;inset:0;background:rgba(30,30,90,.3);z-index:90;display:flex;align-items:center;justify-content:center;">
+      <div onClick="{{ stopProp }}" style="width:460px;max-width:92vw;background:#fff;border-radius:20px;padding:28px;box-shadow:0 30px 60px rgba(30,30,90,.25);max-height:82vh;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+          <div style="font-size:17px;font-weight:800;">Filter by column</div>
+          <button onClick="{{ closeFilters }}" style="border:none;background:#f5f2ec;width:28px;height:28px;border-radius:8px;cursor:pointer;color:#8b8ba3;font-size:14px;">✕</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Key</div>
+            <input value="{{ filterKey }}" onChange="{{ onFilterKey }}" placeholder="e.g. roth-401k" style="width:100%;padding:9px 10px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Strategy name</div>
+            <input value="{{ filterName }}" onChange="{{ onFilterName }}" placeholder="Contains..." style="width:100%;padding:9px 10px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Category</div>
+            <select value="{{ filterCategory }}" onChange="{{ onFilterCategory }}" style="width:100%;padding:9px 10px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;">
+              <option value="">Any category</option>
+              <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="4">
+                <option value="{{ cat }}">{{ cat }}</option>
+              </sc-for>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Tier</div>
+            <select value="{{ filterTier }}" onChange="{{ onFilterTier }}" style="width:100%;padding:9px 10px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;">
+              <option value="">Any tier</option>
+              <option value="Individual">Individual</option>
+              <option value="Business">Business</option>
+            </select>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Savings formula</div>
+            <input value="{{ filterFormula }}" onChange="{{ onFilterFormula }}" placeholder="Contains..." style="width:100%;padding:9px 10px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Savings min</div>
+            <input value="{{ filterMin }}" onChange="{{ onFilterMin }}" placeholder="e.g. 5000" style="width:100%;padding:9px 10px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Savings max</div>
+            <input value="{{ filterMax }}" onChange="{{ onFilterMax }}" placeholder="e.g. 100000" style="width:100%;padding:9px 10px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">IRC</div>
+            <input value="{{ filterIrc }}" onChange="{{ onFilterIrc }}" placeholder="e.g. §401" style="width:100%;padding:9px 10px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;"></input>
+          </div>
+          <div style="grid-column:1/-1;">
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Description</div>
+            <input value="{{ filterDescription }}" onChange="{{ onFilterDescription }}" placeholder="Contains..." style="width:100%;padding:9px 10px;border-radius:9px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;"></input>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button onClick="{{ clearFilters }}" style="padding:10px 16px;border-radius:10px;background:#fff;border:1px solid #ece7de;font-size:13px;font-weight:700;color:#5b5b78;cursor:pointer;">Clear all</button>
+          <button onClick="{{ closeFilters }}" style="padding:10px 18px;border-radius:10px;background:#1E1E5A;border:none;font-size:13px;font-weight:700;color:#fff;cursor:pointer;">Done</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ drawerOpen }}">
+    <div style="position:fixed;inset:0;z-index:95;">
+      <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0;background:rgba(30,30,90,.3);"></div>
+      <div style="position:absolute;top:0;right:0;height:100%;width:460px;max-width:92vw;background:#fff;box-shadow:-20px 0 50px rgba(30,30,90,.18);overflow-y:auto;padding:28px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-size:19px;font-weight:800;">{{ drawerTitle }}</div>
+          <button onClick="{{ closeDrawer }}" style="border:none;background:#f5f2ec;width:30px;height:30px;border-radius:9px;cursor:pointer;color:#8b8ba3;font-size:15px;">✕</button>
+        </div>
+        <p style="font-size:12.5px;color:#8b8ba3;margin:0 0 22px;">Complete every field below. The library table only shows a summary.</p>
+
+        <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F36222;margin-bottom:10px;">Identity</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:22px;">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Strategy key</div>
+            <input value="{{ formKey }}" onChange="{{ onFormKey }}" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:13.5px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Name</div>
+            <input value="{{ formName }}" onChange="{{ onFormName }}" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:13.5px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Category</div>
+            <input value="{{ formCategory }}" onChange="{{ onFormCategory }}" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:13.5px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Tier (individual or business)</div>
+            <input value="{{ formTier }}" onChange="{{ onFormTier }}" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:13.5px;color:#1E1E5A;"></input>
+          </div>
+        </div>
+
+        <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F36222;margin-bottom:10px;">Savings &amp; IRC</div>
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:22px;">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Savings min</div>
+            <input value="{{ formMin }}" onChange="{{ onFormMin }}" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:13.5px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Savings max</div>
+            <input value="{{ formMax }}" onChange="{{ onFormMax }}" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:13.5px;color:#1E1E5A;"></input>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">Savings formula</div>
+            <textarea value="{{ formFormula }}" onChange="{{ onFormFormula }}" rows="2" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;resize:vertical;"></textarea>
+          </div>
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#8b8ba3;margin-bottom:5px;">IRC reference</div>
+            <input value="{{ formIrc }}" onChange="{{ onFormIrc }}" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:13.5px;color:#1E1E5A;"></input>
+          </div>
+        </div>
+
+        <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F36222;margin-bottom:10px;">Description</div>
+        <textarea value="{{ formDescription }}" onChange="{{ onFormDescription }}" rows="3" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid #ece7de;font-size:13px;color:#1E1E5A;resize:vertical;margin-bottom:24px;"></textarea>
+
+        <div style="display:flex;gap:10px;">
+          <button onClick="{{ closeDrawer }}" style="flex:1;padding:12px;border-radius:12px;background:#fff;border:1px solid #ece7de;font-size:13.5px;font-weight:700;color:#5b5b78;cursor:pointer;">Cancel</button>
+          <button onClick="{{ saveDrawer }}" style="flex:1;padding:12px;border-radius:12px;background:#1E1E5A;border:none;font-size:13.5px;font-weight:700;color:#fff;cursor:pointer;">Save strategy</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ICONS = {
+  clients: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+  consult: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>',
+  library: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M14 3v5h5"></path></svg>',
+};
+
+const STRATEGIES = [
+  { key:'1031-exchange', name:'1031 Exchange', category:'Investable Gains', tier:'Business', min:5000, max:100000, formula:'Gain deferred × marginal_rate − like-kind exchange', irc:'IRC 1031', description:'Defer capital gains on investment real property by exchanging into like-kind property.' },
+  { key:'403b-contributions', name:'403(b) Contributions', category:'Retirement', tier:'Individual', min:1100, max:7440, formula:'(annual_limit − current_contributions) × marginal_rate', irc:'IRC 403(b)', description:'Tax-sheltered retirement plan for employees of schools, nonprofits, and government entities.' },
+  { key:'412e3-plan', name:'Section 412(e)(3) Plan', category:'Retirement', tier:'Business', min:5000, max:30000, formula:'contribution × marginal_rate', irc:'IRC 412(e)(3)', description:'Defined benefit plan funded entirely by insurance contracts. Fully guaranteed contributions.' },
+  { key:'529-plan', name:'529 Education Savings Plan', category:'Education', tier:'Individual', min:500, max:5000, formula:'contribution × state_credit_rate', irc:'IRC 529, IRS Topic 313', description:'Tax-free growth for education. K-12 up to $20k/yr under OBBBA. 529-to-Roth rollover available.' },
+  { key:'accountable-plan', name:'Accountable Plan', category:'Business Deductions', tier:'Business', min:1000, max:10000, formula:'reimbursed_expenses × marginal_rate', irc:'IRC 62', description:'Formal employee expense reimbursement plan that avoids taxable income to employees.' },
+  { key:'achievement-awards', name:'Employee Achievement Award', category:'Employee Benefits', tier:'Business', min:1000, max:10000, formula:'award_value × marginal_rate', irc:'IRC 274(j)', description:'Tax-free safety and service awards to employees — up to $1,600 for qualified plan awards.' },
+  { key:'aotc', name:'American Opportunity Tax Credit', category:'Credits', tier:'Individual', min:1000, max:2500, formula:'min(qualified_expenses, 4000) × credit_rate', irc:'IRC 25A(b), Form 8863', description:'Up to $2,200 per student for first 4 years of college. Permanent under OBBBA 2025.' },
+  { key:'augusta-rule', name:'Augusta Rule', category:'Business Deductions', tier:'Business', min:5000, max:20000, formula:'rental_days(≤14) × fair_market_rate', irc:'IRC 280A', description:'Rent your home to your business for up to 14 days per year tax-free — business deducts the expense.' },
+  { key:'hsa-max', name:'HSA Maximization', category:'Retirement', tier:'Individual', min:1200, max:8300, formula:'hsa_contribution × marginal_rate', irc:'IRC 223', description:'Triple tax-advantaged savings for qualifying high-deductible health plan holders.' },
+  { key:'qbi-deduction', name:'QBI Deduction (Section 199A)', category:'Business Deductions', tier:'Business', min:2000, max:50000, formula:'qualified_business_income × 0.20', irc:'IRC 199A', description:'Up to 20% deduction on qualified pass-through business income for eligible entities.' },
+  { key:'backdoor-roth', name:'Backdoor Roth IRA', category:'Retirement', tier:'Individual', min:800, max:6500, formula:'conversion_amount × deferred_growth_rate', irc:'IRC 408A', description:'Convert nondeductible traditional IRA contributions to Roth for high earners above phase-out.' },
+  { key:'cost-segregation', name:'Cost Segregation Study', category:'Investable Gains', tier:'Business', min:8000, max:120000, formula:'accelerated_depreciation × marginal_rate', irc:'IRC 168', description:'Reclassify building components into shorter depreciation schedules for real estate owners.' },
+  { key:'solo-401k', name:'Solo 401(k)', category:'Retirement', tier:'Business', min:3000, max:35000, formula:'(employee_deferral + employer_contribution) × marginal_rate', irc:'IRC 401(k)', description:'Combined employee/employer retirement contributions for self-employed owners with no other staff.' },
+  { key:'child-tax-credit', name:'Child Tax Credit', category:'Credits', tier:'Individual', min:1000, max:2000, formula:'qualifying_children × 2000', irc:'IRC 24', description:'Per-child credit for dependents under 17, subject to income phase-outs.' },
+  { key:'section-179', name:'Section 179 Expensing', category:'Business Deductions', tier:'Business', min:5000, max:60000, formula:'equipment_cost × marginal_rate', irc:'IRC 179', description:'Immediate expensing of qualifying equipment and software purchases instead of depreciating over years.' },
+  { key:'dcfsa', name:'Dependent Care FSA', category:'Employee Benefits', tier:'Individual', min:500, max:5000, formula:'contribution × marginal_rate', irc:'IRC 129', description:'Pre-tax set-aside for childcare expenses while parents work or look for work.' },
+  { key:'opportunity-zones', name:'Qualified Opportunity Zone', category:'Investable Gains', tier:'Business', min:10000, max:150000, formula:'deferred_gain × marginal_rate', irc:'IRC 1400Z-2', description:'Defer and potentially exclude capital gains by reinvesting into designated opportunity zone funds.' },
+  { key:'roth-conversion', name:'Roth Conversion Ladder', category:'Retirement', tier:'Individual', min:1500, max:20000, formula:'conversion_amount × (current_rate − future_rate)', irc:'IRC 408A', description:'Convert traditional balances during low-income years to lock in a lower effective tax rate.' },
+  { key:'medical-expense', name:'Medical Expense Deduction', category:'Credits', tier:'Individual', min:800, max:9000, formula:'(medical_expenses − 0.075×AGI) × marginal_rate', irc:'IRC 213', description:'Itemized deduction for unreimbursed medical costs exceeding 7.5% of AGI.' },
+  { key:'defined-benefit', name:'Cash Balance Defined Benefit Plan', category:'Retirement', tier:'Business', min:20000, max:150000, formula:'actuarial_contribution × marginal_rate', irc:'IRC 401(a)', description:'High-contribution retirement plan ideal for owners age 45+ seeking large deductions.' },
+];
+
+class Component extends DCLogic {
+  state = {
+    activeTab: 'all', search: '', openRows: {}, filtersOpen: false, page: 1,
+    filterCategory: '', filterTier: '', filterMin: '', filterMax: '',
+    filterKey: '', filterName: '', filterFormula: '', filterIrc: '', filterDescription: '',
+    drawerOpen: false, drawerMode: null, editKey: null,
+    formKey: '', formName: '', formCategory: '', formTier: '', formMin: '', formMax: '', formFormula: '', formIrc: '', formDescription: '',
+  };
+
+  setTab(tab) { this.setState({ activeTab: tab, page: 1 }); }
+  onSearch(e) { this.setState({ search: e.target.value, page: 1 }); }
+  setPage(p) { this.setState({ page: p }); }
+  toggleRow(key) { this.setState(s => ({ openRows: { ...s.openRows, [key]: !s.openRows[key] } })); }
+  toggleFilters() { this.setState(s => ({ filtersOpen: !s.filtersOpen })); }
+  closeFilters() { this.setState({ filtersOpen: false }); }
+  clearFilters() { this.setState({ filterCategory: '', filterTier: '', filterMin: '', filterMax: '', filterKey: '', filterName: '', filterFormula: '', filterIrc: '', filterDescription: '' }); }
+  stopProp(e) { e.stopPropagation(); }
+
+  openNew() {
+    this.setState({ drawerOpen: true, drawerMode: 'new', editKey: null, formKey: '', formName: '', formCategory: '', formTier: 'individual', formMin: '0', formMax: '0', formFormula: '', formIrc: '', formDescription: '' });
+  }
+  openEdit(s) {
+    this.setState({ drawerOpen: true, drawerMode: 'edit', editKey: s.key, formKey: s.key, formName: s.name, formCategory: s.category, formTier: s.tier.toLowerCase(), formMin: String(s.min), formMax: String(s.max), formFormula: s.formula, formIrc: s.irc, formDescription: s.description });
+  }
+  closeDrawer() { this.setState({ drawerOpen: false }); }
+  saveDrawer() { this.setState({ drawerOpen: false }); }
+
+  renderVals() {
+    const s = this.state;
+    const individual = STRATEGIES.filter(x => x.tier === 'Individual').length;
+    const business = STRATEGIES.filter(x => x.tier === 'Business').length;
+    const total = STRATEGIES.length;
+
+    let list = STRATEGIES;
+    if (s.activeTab === 'individual') list = list.filter(x => x.tier === 'Individual');
+    if (s.activeTab === 'business') list = list.filter(x => x.tier === 'Business');
+    if (s.search) {
+      const q = s.search.toLowerCase();
+      list = list.filter(x => (x.key + x.name + x.category + x.tier + x.formula + x.irc + x.description).toLowerCase().includes(q));
+    }
+    if (s.filterCategory) list = list.filter(x => x.category === s.filterCategory);
+    if (s.filterTier) list = list.filter(x => x.tier === s.filterTier);
+    if (s.filterMin) list = list.filter(x => x.min >= Number(s.filterMin));
+    if (s.filterMax) list = list.filter(x => x.max <= Number(s.filterMax));
+    if (s.filterKey) list = list.filter(x => x.key.toLowerCase().includes(s.filterKey.toLowerCase()));
+    if (s.filterName) list = list.filter(x => x.name.toLowerCase().includes(s.filterName.toLowerCase()));
+    if (s.filterFormula) list = list.filter(x => x.formula.toLowerCase().includes(s.filterFormula.toLowerCase()));
+    if (s.filterIrc) list = list.filter(x => x.irc.toLowerCase().includes(s.filterIrc.toLowerCase()));
+    if (s.filterDescription) list = list.filter(x => x.description.toLowerCase().includes(s.filterDescription.toLowerCase()));
+
+    const tierColors = { Individual: { bg: '#eef2ff', color: '#4338ca' }, Business: { bg: '#fff0e6', color: '#F36222' } };
+
+    const rows = list.map((x, i) => ({
+      n: i + 1, name: x.name, key: x.key, category: x.category, tier: x.tier,
+      tierBg: tierColors[x.tier].bg, tierColor: tierColors[x.tier].color,
+      minDisplay: '$' + x.min.toLocaleString(), maxDisplay: '$' + x.max.toLocaleString(),
+      irc: x.irc, description: x.description, formula: x.formula,
+      open: !!s.openRows[x.key], formulaLabel: s.openRows[x.key] ? 'Hide formula' : 'Show formula', caret: s.openRows[x.key] ? '▲' : '▼',
+      onToggle: () => this.toggleRow(x.key), onEdit: () => this.openEdit(x),
+      accent: x.tier === 'Business' ? '#F36222' : '#1E1E5A', rowBg: '#fff',
+    }));
+
+    const activeFilterCount = [s.filterCategory, s.filterTier, s.filterMin, s.filterMax, s.filterKey, s.filterName, s.filterFormula, s.filterIrc, s.filterDescription].filter(Boolean).length;
+
+    const pageSize = 10;
+    const pageCount = Math.max(1, Math.ceil(rows.length / pageSize));
+    const page = Math.min(s.page, pageCount);
+    const pagedRows = rows.slice((page - 1) * pageSize, page * pageSize);
+    const pageNumbers = Array.from({ length: pageCount }, (_, i) => i + 1).map(p => ({
+      label: p, onClick: () => this.setPage(p),
+      bg: p === page ? '#1E1E5A' : '#fff', color: p === page ? '#fff' : '#5b5b78', border: p === page ? '#1E1E5A' : '#ece7de',
+    }));
+    const rangeStart = rows.length === 0 ? 0 : (page - 1) * pageSize + 1;
+    const rangeEnd = Math.min(page * pageSize, rows.length);
+
+    return {
+      total, filteredCount: rows.length, noResults: rows.length === 0,
+      rows: pagedRows,
+      showPagination: pageCount > 1,
+      pageNumbers, page,
+      isFirstPage: page === 1, isLastPage: page === pageCount,
+      prevColor: page === 1 ? '#d6d0c4' : '#1E1E5A', prevCursor: page === 1 ? 'not-allowed' : 'pointer',
+      nextColor: page === pageCount ? '#d6d0c4' : '#1E1E5A', nextCursor: page === pageCount ? 'not-allowed' : 'pointer',
+      onPrevPage: () => this.setPage(Math.max(1, page - 1)),
+      onNextPage: () => this.setPage(Math.min(pageCount, page + 1)),
+      pageRangeLabel: `Showing ${rangeStart}\u2013${rangeEnd} of ${rows.length}`,
+      workspaceNav: [
+        { label: 'Clients', count: 5, icon: { __html: ICONS.clients }, bg: 'transparent', iconColor: 'rgba(255,255,255,.55)', textColor: 'rgba(255,255,255,.85)', countColor: 'rgba(255,255,255,.5)', countBg: 'rgba(255,255,255,.08)', href: 'AGFinTax Client Dashboard.html' },
+        { label: 'Consultations', count: 1, icon: { __html: ICONS.consult }, bg: 'transparent', iconColor: 'rgba(255,255,255,.55)', textColor: 'rgba(255,255,255,.85)', countColor: 'rgba(255,255,255,.5)', countBg: 'rgba(255,255,255,.08)', href: 'AGFinTax Consultations.html' },
+        { label: 'Strategy library', count: total, icon: { __html: ICONS.library }, bg: 'rgba(255,255,255,.10)', iconColor: '#fff', textColor: '#fff', countColor: 'rgba(255,255,255,.75)', countBg: 'rgba(255,255,255,.15)', href: 'AGFinTax Strategy Library.html' },
+      ],
+      tabs: [
+        { key: 'all', label: 'All', count: total },
+        { key: 'individual', label: 'Individual', count: individual },
+        { key: 'business', label: 'Business', count: business },
+      ].map(t => ({
+        label: t.label, count: t.count,
+        bg: s.activeTab === t.key ? '#1E1E5A' : 'transparent',
+        color: s.activeTab === t.key ? '#fff' : '#5b5b78',
+        countColor: s.activeTab === t.key ? 'rgba(255,255,255,.6)' : '#b0b0c4',
+        onClick: () => this.setTab(t.key),
+      })),
+      search: s.search, onSearch: (e) => this.onSearch(e),
+      toggleFilters: () => this.toggleFilters(), closeFilters: () => this.closeFilters(), filtersOpen: s.filtersOpen,
+      filterBg: activeFilterCount ? '#fff0e6' : '#fff', filterBorder: activeFilterCount ? '#f0c4a8' : '#ece7de', filterColor: activeFilterCount ? '#F36222' : '#5b5b78',
+      activeFilterCount,
+      categories: [...new Set(STRATEGIES.map(x => x.category))],
+      filterCategory: s.filterCategory, onFilterCategory: (e) => this.setState({ filterCategory: e.target.value }),
+      filterTier: s.filterTier, onFilterTier: (e) => this.setState({ filterTier: e.target.value }),
+      filterMin: s.filterMin, onFilterMin: (e) => this.setState({ filterMin: e.target.value }),
+      filterMax: s.filterMax, onFilterMax: (e) => this.setState({ filterMax: e.target.value }),
+      filterKey: s.filterKey, onFilterKey: (e) => this.setState({ filterKey: e.target.value }),
+      filterName: s.filterName, onFilterName: (e) => this.setState({ filterName: e.target.value }),
+      filterFormula: s.filterFormula, onFilterFormula: (e) => this.setState({ filterFormula: e.target.value }),
+      filterIrc: s.filterIrc, onFilterIrc: (e) => this.setState({ filterIrc: e.target.value }),
+      filterDescription: s.filterDescription, onFilterDescription: (e) => this.setState({ filterDescription: e.target.value }),
+      clearFilters: () => this.clearFilters(), stopProp: (e) => this.stopProp(e),
+      openNew: () => this.openNew(),
+      drawerOpen: s.drawerOpen, drawerTitle: s.drawerMode === 'edit' ? 'Edit strategy' : 'New strategy',
+      closeDrawer: () => this.closeDrawer(), saveDrawer: () => this.saveDrawer(),
+      formKey: s.formKey, onFormKey: (e) => this.setState({ formKey: e.target.value }),
+      formName: s.formName, onFormName: (e) => this.setState({ formName: e.target.value }),
+      formCategory: s.formCategory, onFormCategory: (e) => this.setState({ formCategory: e.target.value }),
+      formTier: s.formTier, onFormTier: (e) => this.setState({ formTier: e.target.value }),
+      formMin: s.formMin, onFormMin: (e) => this.setState({ formMin: e.target.value }),
+      formMax: s.formMax, onFormMax: (e) => this.setState({ formMax: e.target.value }),
+      formFormula: s.formFormula, onFormFormula: (e) => this.setState({ formFormula: e.target.value }),
+      formIrc: s.formIrc, onFormIrc: (e) => this.setState({ formIrc: e.target.value }),
+      formDescription: s.formDescription, onFormDescription: (e) => this.setState({ formDescription: e.target.value }),
+    };
+  }
+}
+</script>
+</body>
+</html>
